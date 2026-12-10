@@ -1,0 +1,20 @@
+[project]
+name = "notes-rag"
+version = "0.2.1"
+description = "Ask questions about your Markdown notes with a local LLM"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "ollama>=0.3.3",
+  "sqlite-vec>=0.1.1",
+  "typer>=0.12.3",
+  "markdown-it-py>=3.0.0",
+  "tomli-w>=1.0.0",
+]
+
+[project.scripts]
+notes-rag = "notes_rag.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
