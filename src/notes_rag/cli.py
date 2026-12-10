@@ -45,10 +45,13 @@ def index(folder: Path) -> None:
 
 
 @app.command()
-def ask(question: str) -> None:
+def ask(question: str, debug: bool = typer.Option(False, help="Print the retrieved chunks and distances")) -> None:
     """Answer QUESTION from the indexed notes."""
     db = store.connect()
     hits = store.nearest(db, embed(question))
+    if debug:
+        for p, h, _, d in hits:
+            typer.echo(f"{d:.3f}  {Path(p).name} › {h}", err=True)
     context = "\n\n".join(f"[{Path(p).name} › {h}]\n{t}" for p, h, t, _ in hits)
     reply = ollama.chat(model=CHAT_MODEL, messages=[{"role": "user", "content": PROMPT.format(context=context, question=question)}])
     typer.echo(reply["message"]["content"])
