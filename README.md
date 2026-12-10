@@ -26,6 +26,10 @@ Models are set in `~/.config/notes-rag/config.toml`.
 
 ## Known gaps
 
-- Retrieval is vector-only, so exact names and acronyms are sometimes missed
+- Retrieval is vector-only, so exact names, acronyms and error codes are often missed: asking about "NAS" or "ERR_SSL_PROTOCOL" pulls chunks that are merely about storage or networking. `ask --debug` shows the distances.
 - No reranking: the 6 chunks go to the model as they come
 - Answers can't follow `[[wiki links]]` between notes
+
+## Next
+
+Retrieval quality. Exact-term misses are the most common bad answer in my own use.
